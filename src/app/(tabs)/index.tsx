@@ -56,14 +56,14 @@ export default function Home() {
   const top = cats[0];
   const hc = cats.find((c) => c.name === hovCat);
 
-  const cardName = (id: string | null) => {
-    const c = cards.find((x) => x.id === id);
-    return c ? `${c.nickname} ••${c.last4}` : 'Bank statement';
+  const cardName = (t: Transaction) => {
+    const c = cards.find((x) => x.id === t.cardId);
+    return c ? `${c.nickname} ••${c.last4}` : t.source === 'statement' ? 'Other card' : 'Bank statement';
   };
-  const cardOptions = ['All', ...cards.map((c) => `${c.nickname} ••${c.last4}`), 'Bank statement'];
+  const cardOptions = ['All', ...cards.map((c) => `${c.nickname} ••${c.last4}`), 'Other card', 'Bank statement'];
 
   const needle = q.trim().toLowerCase();
-  const listed = periodTxs.filter((t) => (catF === 'All' || t.category === catF) && (cardF === 'All' || cardName(t.cardId) === cardF) && (!needle || t.merchant.toLowerCase().includes(needle)));
+  const listed = periodTxs.filter((t) => (catF === 'All' || t.category === catF) && (cardF === 'All' || cardName(t) === cardF) && (!needle || t.merchant.toLowerCase().includes(needle)));
   const shown = listed.slice(0, limit);
   const groups: { date: string; items: Transaction[] }[] = [];
   for (const t of shown) {
@@ -256,7 +256,7 @@ export default function Home() {
                   {shortDate(g.date).toUpperCase()}
                 </T>
                 {g.items.map((t) => (
-                  <TxRow key={t.id} t={t} card={cardName(t.cardId)} open={open === t.id} onToggle={() => setOpen(open === t.id ? null : t.id)} onPick={(c) => s.recategorise(t.merchant, c)} learned={!!s.rules[t.merchant]} />
+                  <TxRow key={t.id} t={t} card={cardName(t)} open={open === t.id} onToggle={() => setOpen(open === t.id ? null : t.id)} onPick={(c) => s.recategorise(t.merchant, c)} learned={!!s.rules[t.merchant]} />
                 ))}
               </View>
             ))}

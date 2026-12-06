@@ -21,14 +21,6 @@ interface Persisted {
   savedIdeas: Record<string, 'saved' | 'dismissed'>;
 }
 
-export interface Draft {
-  fileName: string;
-  issuer: string;
-  method: 'template' | 'ai';
-  statementTotal: number;
-  rows: Transaction[];
-}
-
 function fresh(): Persisted {
   const today = new Date();
   const cards = CARDS_SEED(today);
@@ -53,11 +45,9 @@ interface Store extends Persisted {
   allTxs: Transaction[]; // txs + income expanded from rules, with learned categories applied
   months: string[];
   cycle: string; // last closed statement month, YYYY-MM
-  draft: Draft | null;
   setPro: (pro: boolean) => void;
   recategorise: (merchant: string, category: Category) => void;
-  setDraft: (d: Draft | null) => void;
-  commitDraft: () => number;
+  addTransactions: (rows: Omit<Transaction, 'id'>[]) => number;
   addIncome: (rule: Omit<IncomeRule, 'id'>) => void;
   addHolding: (h: Omit<Holding, 'id'>) => void;
   togglePaid: (id: string) => void;
@@ -73,7 +63,6 @@ const Ctx = createContext<Store | null>(null);
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [s, setS] = useState<Persisted>(fresh);
   const [ready, setReady] = useState(false);
-  const [draft, setDraft] = useState<Draft | null>(null);
 
   useEffect(() => {
     AsyncStorage.getItem(KEY)
@@ -106,15 +95,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     ready,
     today: new Date(),
     cycle: iso(new Date(new Date().getFullYear(), new Date().getMonth() - 1, 1)).slice(0, 7),
-    draft,
     setPro: (pro) => patch({ pro }),
     recategorise: (merchant, category) => patch((p) => ({ rules: { ...p.rules, [merchant]: category } })),
-    setDraft,
-    commitDraft: () => {
-      if (!draft) return 0;
-      const rows = draft.rows.map((r) => ({ ...r, id: uid() }));
-      patch((p) => ({ txs: [...p.txs, ...rows] }));
-      setDraft(null);
+    addTransactions: (rows) => {
+      patch((p) => ({ txs: [...p.txs, ...rows.map((r) => ({ ...r, id: uid() }))] }));
       return rows.length;
     },
     addIncome: (rule) => patch((p) => ({ incomeRules: [...p.incomeRules, { ...rule, id: uid() }] })),
@@ -146,7 +130,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       ),
     resetAll: () => {
       AsyncStorage.removeItem(KEY).catch(() => {});
-      setDraft(null);
       setS(fresh());
     },
   };

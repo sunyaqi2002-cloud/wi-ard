@@ -1,5 +1,5 @@
 [build]
-  command = "npx expo export -p web"
+  command = "npm run build:web"  # note: the AI fallback (/api/extract) runs on Vercel only
   publish = "dist"
 
 [[redirects]]

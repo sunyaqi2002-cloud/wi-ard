@@ -1,0 +1,98 @@
+[
+  {
+    "kind": "bank",
+    "count": 18,
+    "debits": 2897.87,
+    "credits": 4401.73,
+    "opening": 3150.22,
+    "closing": 4654.08,
+    "status": "verified",
+    "file": "bank-dbs.pdf",
+    "firstDate": "2026-11-01",
+    "lastDate": "2026-11-30",
+    "firstDescription": "GIRO PAYMENT SINGTEL MOBILE 8888"
+  },
+  {
+    "kind": "bank",
+    "count": 14,
+    "debits": 2497.47,
+    "credits": 200,
+    "opening": 2980.5,
+    "closing": 683.03,
+    "status": "verified",
+    "file": "bank-ocbc-date-once.pdf",
+    "firstDate": "2026-11-01",
+    "lastDate": "2026-11-22"
+  },
+  {
+    "kind": "bank",
+    "count": 18,
+    "debits": 2897.87,
+    "credits": 4401.73,
+    "opening": 3150.22,
+    "closing": 4654.08,
+    "status": "mismatch",
+    "file": "bank-tampered.pdf",
+    "firstDate": "2026-11-01",
+    "lastDate": "2026-11-30"
+  },
+  {
+    "kind": "card",
+    "count": 9,
+    "debits": 1395.89,
+    "credits": 1264.4,
+    "opening": 1234.5,
+    "closing": 1365.99,
+    "status": "verified",
+    "file": "card-citi.pdf",
+    "firstDate": "2026-10-28",
+    "lastDate": "2026-11-21",
+    "firstDescription": "PAYMENT - THANK YOU"
+  },
+  {
+    "kind": "card",
+    "count": 5,
+    "debits": 285.55,
+    "credits": 412,
+    "opening": 412,
+    "closing": 285.55,
+    "status": "verified",
+    "file": "card-uob-year-end.pdf",
+    "firstDate": "2026-12-08",
+    "lastDate": "2027-01-02",
+    "firstDescription": "PAYMENT RECEIVED - THANK YOU"
+  },
+  {
+    "kind": "card",
+    "count": 4,
+    "debits": 1673.43,
+    "credits": 0,
+    "opening": 0,
+    "closing": 1673.43,
+    "status": "verified",
+    "file": "card-amex-two-digit.pdf",
+    "firstDate": "2026-10-20",
+    "lastDate": "2026-11-10"
+  },
+  {
+    "file": "not-a-statement.pdf",
+    "reject": "not-statement"
+  },
+  {
+    "file": "scanned.pdf",
+    "reject": "scanned"
+  },
+  {
+    "kind": "bank",
+    "count": 18,
+    "debits": 2897.87,
+    "credits": 4401.73,
+    "opening": 3150.22,
+    "closing": 4654.08,
+    "status": "verified",
+    "file": "bank-dbs-locked.pdf",
+    "password": "S1234567A",
+    "firstDate": "2026-11-01",
+    "lastDate": "2026-11-30"
+  }
+]

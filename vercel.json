@@ -1,6 +1,7 @@
 {
-  "buildCommand": "npx expo export -p web",
+  "buildCommand": "npm run build:web",
   "outputDirectory": "dist",
   "framework": null,
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "functions": { "api/extract.ts": { "maxDuration": 60 } },
+  "rewrites": [{ "source": "/((?!api/|pdfjs/).*)", "destination": "/index.html" }]
 }
