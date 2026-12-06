@@ -4,7 +4,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Defs, RadialGradient, Stop } from 'react-native-svg';
 
-import { Icon, Logo } from '@/components/Icon';
+import { Icon, Logo, LOGO } from '@/components/Icon';
 import { Seg } from '@/components/ui';
 import { useStore } from '@/state/store';
 import { C, F, glassWeb } from '@/theme';
@@ -40,8 +40,8 @@ export function Header() {
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10, maxWidth: 1100, width: '100%', alignSelf: 'center' }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
           <Logo size={34} />
-          <Text style={{ color: C.text, fontFamily: F.serif, fontSize: 26, letterSpacing: 0.3 }}>
-            Wi<Text style={{ color: C.gold }}>$</Text>ard
+          <Text style={{ color: C.text, fontFamily: F.heavy, fontSize: 22, letterSpacing: -0.6 }}>
+            Wi<Text style={{ color: LOGO.gold }}>$</Text>ard
           </Text>
         </View>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>

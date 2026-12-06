@@ -1,4 +1,4 @@
-import Svg, { Path, Rect, Circle, Text as SvgText, Defs, LinearGradient, Stop, G } from 'react-native-svg';
+import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 
 const PATHS = {
   home: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',
@@ -31,30 +31,30 @@ export function Icon({ name, size = 20, color = '#F1F2F8', fill = 'none', stroke
   );
 }
 
-/** App mark: gold serif S on a midnight-violet tile, an ivory wand forming the $ stroke, sparkles at the tip. */
+/** Logo geometry, shared by the in-app mark and the icon generator. ViewBox 64 × 64. */
+export const LOGO = {
+  tile: ['#8E72FF', '#4B2BD9'] as const,
+  gold: '#FFC94D',
+  s: 'M41 22C40.2 18.6 36.6 17 32 17C27 17 23.5 19.6 23.5 24C23.5 28.8 28 30.2 32 31.5C36 32.8 40.5 34.2 40.5 39C40.5 43.6 37 46.5 32 46.5C27.5 46.5 24 44.8 23 41.5',
+  tick: 'M32 51V55.5',
+  spark: 'M32 3.5C33 8 33 8 37.5 9C33 10 33 10 32 14.5C31 10 31 10 26.5 9C31 8 31 8 32 3.5Z',
+  stroke: 5.5,
+};
+
+/** App mark: a geometric S on a violet tile. The dollar stroke ends in a gold tick below and a sparkle above. */
 export function Logo({ size = 34 }: { size?: number }) {
   return (
-    <Svg width={size} height={size} viewBox="0 0 64 64">
+    <Svg width={size} height={size} viewBox="0 0 64 64" accessibilityLabel="Wi$ard">
       <Defs>
-        <LinearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
-          <Stop offset="0" stopColor="#2A1D63" />
-          <Stop offset="1" stopColor="#120B2E" />
-        </LinearGradient>
-        <LinearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
-          <Stop offset="0" stopColor="#FFE08A" />
-          <Stop offset="1" stopColor="#E0A82E" />
+        <LinearGradient id="logoTile" x1="0" y1="0" x2="1" y2="1">
+          <Stop offset="0" stopColor={LOGO.tile[0]} />
+          <Stop offset="1" stopColor={LOGO.tile[1]} />
         </LinearGradient>
       </Defs>
-      <Rect width="64" height="64" rx="16" fill="url(#tile)" />
-      <SvgText x="32" y="48" textAnchor="middle" fontSize="44" fontWeight="700" fontFamily="CormorantGaramond_700Bold, Georgia, serif" fill="url(#gold)">
-        S
-      </SvgText>
-      <Path d="M24 54 L40 10" stroke="#FFF6E0" strokeWidth="3.2" strokeLinecap="round" />
-      <G fill="#FFF6E0">
-        <Path d="M42 5l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z" />
-        <Circle cx="48" cy="13" r="1.3" />
-        <Circle cx="36" cy="6" r="1" />
-      </G>
+      <Rect width="64" height="64" rx="16" fill="url(#logoTile)" />
+      <Path d={LOGO.s} fill="none" stroke="#FFFFFF" strokeWidth={LOGO.stroke} strokeLinecap="round" />
+      <Path d={LOGO.tick} stroke={LOGO.gold} strokeWidth={LOGO.stroke} strokeLinecap="round" />
+      <Path d={LOGO.spark} fill={LOGO.gold} />
     </Svg>
   );
 }

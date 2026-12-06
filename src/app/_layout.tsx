@@ -1,5 +1,4 @@
 import { BricolageGrotesque_700Bold, BricolageGrotesque_800ExtraBold } from '@expo-google-fonts/bricolage-grotesque';
-import { CormorantGaramond_700Bold } from '@expo-google-fonts/cormorant-garamond';
 import { Geist_400Regular, Geist_500Medium, Geist_600SemiBold, Geist_700Bold, Geist_800ExtraBold } from '@expo-google-fonts/geist';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
@@ -19,7 +18,6 @@ export default function RootLayout() {
     Geist_800ExtraBold,
     BricolageGrotesque_700Bold,
     BricolageGrotesque_800ExtraBold,
-    CormorantGaramond_700Bold,
   });
   if (!loaded) return <View style={{ flex: 1, backgroundColor: C.bg }} />;
   return (
