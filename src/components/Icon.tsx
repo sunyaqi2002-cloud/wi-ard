@@ -1,6 +1,7 @@
 import Svg, { Circle, Defs, Line, LinearGradient, Mask, Path, Rect, Stop } from 'react-native-svg';
 
 import LOGO from './logo.json';
+import { WAND } from './logoGeometry';
 
 const PATHS = {
   home: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',
@@ -35,9 +36,11 @@ export function Icon({ name, size = 20, color = '#F1F2F8', fill = 'none', stroke
 
 export { LOGO };
 
-/** App mark: an Almarai S on a dark-to-light purple tile, struck through by a gold wand with a sparkle at its tip. */
+/** App mark: an Almarai S on a dark-to-light purple tile with a slim gold wand woven through it
+ *  (under the bottom curve, over the spine and top curve), each crossing separated by a small gap. */
 export function Logo({ size = 34 }: { size?: number }) {
   const { gradient: g, wand: w } = LOGO;
+  const { under, over, tip, gap } = WAND;
   return (
     <Svg width={size} height={size} viewBox="0 0 64 64" accessibilityLabel="Wi$ard">
       <Defs>
@@ -46,18 +49,22 @@ export function Logo({ size = 34 }: { size?: number }) {
             <Stop key={String(o)} offset={Number(o)} stopColor={String(c)} />
           ))}
         </LinearGradient>
-        <Mask id="logoCut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+        {/* where the wand passes over the S, cut a gap out of the S */}
+        <Mask id="logoSCut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
           <Rect width="64" height="64" fill="#FFFFFF" />
-          <Line x1={w.x1} y1={w.y1} x2={w.x2} y2={w.y2} stroke="#000000" strokeWidth={w.gap} strokeLinecap="round" />
+          <Line x1={over.a.x} y1={over.a.y} x2={over.b.x} y2={over.b.y} stroke="#000000" strokeWidth={gap} strokeLinecap="round" />
+        </Mask>
+        {/* where the S passes over the wand, cut a gap out of the wand */}
+        <Mask id="logoWandCut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+          <Rect width="64" height="64" fill="#FFFFFF" />
+          <Path d={LOGO.s} fill="#000000" stroke="#000000" strokeWidth={w.halo * 2} strokeLinejoin="round" />
         </Mask>
       </Defs>
       <Rect width="64" height="64" rx="16" fill="url(#logoTile)" />
-      <Path d={LOGO.s} fill={LOGO.sColor} mask="url(#logoCut)" />
-      <Line x1={w.x1} y1={w.y1} x2={w.x2} y2={w.y2} stroke={w.color} strokeWidth={w.width} strokeLinecap="round" />
-      <Path d={LOGO.spark} fill={LOGO.sparkColor} />
-      {LOGO.dots.map(([cx, cy, r]) => (
-        <Circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={r} fill={LOGO.sparkColor} />
-      ))}
+      <Path d={LOGO.s} fill={LOGO.sColor} mask="url(#logoSCut)" />
+      <Line x1={under.a.x} y1={under.a.y} x2={under.b.x} y2={under.b.y} stroke={w.color} strokeWidth={w.width} strokeLinecap="round" mask="url(#logoWandCut)" />
+      <Line x1={over.a.x} y1={over.a.y} x2={over.b.x} y2={over.b.y} stroke={w.color} strokeWidth={w.width} strokeLinecap="round" />
+      <Line x1={tip.a.x} y1={tip.a.y} x2={tip.b.x} y2={tip.b.y} stroke={w.tipColor} strokeWidth={w.width} strokeLinecap="round" />
     </Svg>
   );
 }
