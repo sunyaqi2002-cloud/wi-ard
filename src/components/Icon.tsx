@@ -1,4 +1,6 @@
-import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
+import Svg, { Circle, Defs, Line, LinearGradient, Mask, Path, Rect, Stop } from 'react-native-svg';
+
+import LOGO from './logo.json';
 
 const PATHS = {
   home: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',
@@ -31,30 +33,31 @@ export function Icon({ name, size = 20, color = '#F1F2F8', fill = 'none', stroke
   );
 }
 
-/** Logo geometry, shared by the in-app mark and the icon generator. ViewBox 64 × 64. */
-export const LOGO = {
-  tile: ['#8E72FF', '#4B2BD9'] as const,
-  gold: '#FFC94D',
-  s: 'M41 22C40.2 18.6 36.6 17 32 17C27 17 23.5 19.6 23.5 24C23.5 28.8 28 30.2 32 31.5C36 32.8 40.5 34.2 40.5 39C40.5 43.6 37 46.5 32 46.5C27.5 46.5 24 44.8 23 41.5',
-  tick: 'M32 51V55.5',
-  spark: 'M32 3.5C33 8 33 8 37.5 9C33 10 33 10 32 14.5C31 10 31 10 26.5 9C31 8 31 8 32 3.5Z',
-  stroke: 5.5,
-};
+export { LOGO };
 
-/** App mark: a geometric S on a violet tile. The dollar stroke ends in a gold tick below and a sparkle above. */
+/** App mark: an Almarai S on a dark-to-light purple tile, struck through by a gold wand with a sparkle at its tip. */
 export function Logo({ size = 34 }: { size?: number }) {
+  const { gradient: g, wand: w } = LOGO;
   return (
     <Svg width={size} height={size} viewBox="0 0 64 64" accessibilityLabel="Wi$ard">
       <Defs>
-        <LinearGradient id="logoTile" x1="0" y1="0" x2="1" y2="1">
-          <Stop offset="0" stopColor={LOGO.tile[0]} />
-          <Stop offset="1" stopColor={LOGO.tile[1]} />
+        <LinearGradient id="logoTile" gradientUnits="userSpaceOnUse" x1={g.x1} y1={g.y1} x2={g.x2} y2={g.y2}>
+          {g.stops.map(([o, c]) => (
+            <Stop key={String(o)} offset={Number(o)} stopColor={String(c)} />
+          ))}
         </LinearGradient>
+        <Mask id="logoCut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+          <Rect width="64" height="64" fill="#FFFFFF" />
+          <Line x1={w.x1} y1={w.y1} x2={w.x2} y2={w.y2} stroke="#000000" strokeWidth={w.gap} strokeLinecap="round" />
+        </Mask>
       </Defs>
       <Rect width="64" height="64" rx="16" fill="url(#logoTile)" />
-      <Path d={LOGO.s} fill="none" stroke="#FFFFFF" strokeWidth={LOGO.stroke} strokeLinecap="round" />
-      <Path d={LOGO.tick} stroke={LOGO.gold} strokeWidth={LOGO.stroke} strokeLinecap="round" />
-      <Path d={LOGO.spark} fill={LOGO.gold} />
+      <Path d={LOGO.s} fill={LOGO.sColor} mask="url(#logoCut)" />
+      <Line x1={w.x1} y1={w.y1} x2={w.x2} y2={w.y2} stroke={w.color} strokeWidth={w.width} strokeLinecap="round" />
+      <Path d={LOGO.spark} fill={LOGO.sparkColor} />
+      {LOGO.dots.map(([cx, cy, r]) => (
+        <Circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={r} fill={LOGO.sparkColor} />
+      ))}
     </Svg>
   );
 }

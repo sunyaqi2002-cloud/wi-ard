@@ -32,6 +32,7 @@ export const F = {
   heavy: 'Geist_800ExtraBold',
   disp: 'BricolageGrotesque_700Bold',
   dispHeavy: 'BricolageGrotesque_800ExtraBold',
+  brand: 'Almarai_800ExtraBold',
 };
 
 export const CAT_COLORS: Record<string, string> = {

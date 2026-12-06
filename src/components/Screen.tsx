@@ -40,7 +40,7 @@ export function Header() {
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10, maxWidth: 1100, width: '100%', alignSelf: 'center' }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
           <Logo size={34} />
-          <Text style={{ color: C.text, fontFamily: F.heavy, fontSize: 22, letterSpacing: -0.6 }}>
+          <Text style={{ color: C.text, fontFamily: F.brand, fontSize: 24, letterSpacing: -0.3 }}>
             Wi<Text style={{ color: LOGO.gold }}>$</Text>ard
           </Text>
         </View>
